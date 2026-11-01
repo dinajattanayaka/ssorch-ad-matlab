@@ -1,0 +1,9 @@
+/data/
+/results/
+/combined_results/
+logs/**/*.log
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+*.asv
+*.zip
