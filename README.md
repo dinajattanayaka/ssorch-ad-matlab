@@ -1,6 +1,6 @@
 # SSOrch: Intelligent and Adaptive Security Service Orchestrator for O-RAN
 
-SSOrch places anomaly detection (AD) models on the nodes of an O-RAN network. The placement is a mixed-integer linear program (MILP), solved with MATLAB `intlinprog`. This repository holds the simulation code, the results of every seed, and the notebooks that produce the figures of the paper.
+SSOrch places anomaly detection (AD) models on the nodes of an O-RAN network. The placement is a mixed-integer linear program (MILP), solved with MATLAB `intlinprog`. In Appendix D, we solve it with HiGHS 1.12.0 through its Python interface (`highspy`). This repository holds the simulation code, the results of every seed, and the notebooks that produce the figures of the paper.
 
 ## Structure
 
@@ -30,13 +30,15 @@ The folder names differ from the names in the paper.
 | `profile_mix` | Profile-mix sweep (Section 5) | `selected_profile_mix.ipynb` |
 | `node_ratio_du_per_cu` | DU-per-CU sweep (Section 5) | `selected_du_per_cu.ipynb` |
 | `baseline_comparison` | Appendix C | `selected_baseline_comparison.ipynb` |
-| `multimodel` | Appendix D | `selected_activation_multimodel.ipynb` |
-| `activation` | Appendix E | `selected_activation_multimodel.ipynb` |
+| `bw_highspy_tight` | 100% bandwidth budget (Appendix D) | `selected_bandwidth.ipynb` |
+| `bw_highspy_reduced60` | 60% bandwidth budget (Appendix D) | `selected_bandwidth.ipynb` |
+| `multimodel` | Appendix E | `selected_activation_multimodel.ipynb` |
+| `activation` | Appendix F | `selected_activation_multimodel.ipynb` |
 
 ## Requirements
 
 - MATLAB R2025b with the Optimization Toolbox. We did not test older versions.
-- Python 3.12 for the notebooks:
+- Python 3.12 for the notebooks and for the HiGHS solver of Appendix D:
 
 ```bash
 python3 -m venv .venv
@@ -63,9 +65,11 @@ call_activation(1, struct('NumRuns', 2))     % task 1 with the first two seeds
 
 The drivers append rows to the result CSVs. Hence, run each task once, or delete its CSV first.
 
+For Appendix D, the `bw_highspy` launchers run HiGHS with the Python of `.venv` in the repository root, so create `.venv` on the cluster as well. `call_bw_highspy` needs this Python as its option `SolverPython`. The launchers and the driver stop before the first seed if this Python does not have `highspy` 1.12.0.
+
 ## Citation and license
 
-The code and the data are archived on Zenodo at [10.5281/zenodo.23858692](https://doi.org/10.5281/zenodo.23858692).
+The code and the data are archived on Zenodo at [10.5281/zenodo.23858691](https://doi.org/10.5281/zenodo.23858691).
 
 The paper is under review at *Computer Networks* (Elsevier). If you use this code or data in a publication, please contact Dinaj Attanayaka (dinaj.attanayaka@vtt.fi).
 
